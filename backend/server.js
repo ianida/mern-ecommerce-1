@@ -9,13 +9,28 @@ import productRoutes from "./routes/productRoutes.js";
 
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 
+import fs from 'fs';
+
+
+console.log('Current working directory:', process.cwd());
+console.log('.env exists:', fs.existsSync(path.resolve('./.env')));
+
+//dotenv.config({ path: path.resolve('./.env') });
+dotenv.config({ path: path.resolve(process.cwd(), "backend", ".env") });
+
+console.log('MONGO_URI after dotenv config:', process.env.MONGO_URI);
+
+
 dotenv.config();
+
+console.log('MONGO_URI in server.js:', process.env.MONGO_URI);
+
 
 connectDB();
 
 const app = express();
 
-if (process.env.NODE_ENV === "developement") {
+if (process.env.NODE_ENV === "development") {
   app.use(morgan("dev"));
 }
 
