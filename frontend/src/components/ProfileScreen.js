@@ -8,7 +8,9 @@ import wave from './img/wavev.png'
 import { Helmet } from 'react-helmet';
 import {getUserDetails, updateUserProfile} from '../actions/userActions'
 import {listMyOrders } from '../actions/orderActions'
-import { IoIosArrowDown } from 'react-icons/all';
+import { IoIosArrowDown } from 'react-icons/io';
+import { AiOutlineEdit } from 'react-icons/ai';
+
 import HashLoader from "react-spinners/HashLoader";
 
 
@@ -22,7 +24,7 @@ import {
   Td,
   TableCaption,
 } from "@chakra-ui/react"
-import { AiOutlineEdit } from 'react-icons/ai'
+
 
 const ProfileScreen = ({location, history}) => {
   const [name,setName] = useState('')

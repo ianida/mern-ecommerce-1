@@ -5,7 +5,8 @@ import {Link} from 'react-router-dom'
 import { Helmet } from 'react-helmet';
 
 import {useDispatch, useSelector} from 'react-redux'
-import { IoMdDoneAll } from 'react-icons/all';
+import { IoMdDoneAll } from 'react-icons/io';
+
 import HashLoader from "react-spinners/HashLoader";
 import { getOrderDetails, payOrder,deliverOrder } from "../../actions/orderActions";
 import './Order.css'
@@ -36,7 +37,8 @@ const Order = ({match,history}) => {
             history.push('/login')
         }
         const addPaypalscript = async () =>{
-            const {data : clientId} = await axios.get('/api/config/paypal ') 
+            const { data: clientId } = await axios.get('/api/config/paypal')
+ 
             const script = document.createElement('script')
             script.type = 'text/javascript'
             script.async = true
@@ -139,29 +141,38 @@ const Order = ({match,history}) => {
                             
                         </div>
                         <div className = 'bottominfos'>
-                        <h1 className = 'orderid'>Order : {order._id}</h1>
-                        {!order.isPaid && (
-                            <>
-                            {loadingpay && <div className='loading-product'>
-                                            <HashLoader   color={"#1e1e2c"}  loading={loading} size={50} />
-                                           </div> }
-                            {!sdkReady ? <div className='loading-product'>
-                                            <HashLoader   color={"#1e1e2c"}  loading={loading} size={50} />
-                                           </div> :
-                                           <div className = 'paypalbuttons'>
-                                           <PayPalButton className = 'buttonsp' amount = {order.totalPrice} onSuccess = {successpaymenthandler}/>
-                                           </div>}
-                            </>
-                        )}
-                        {userInfo && userInfo.isAdmin && order.isPaid && !order.isDelivered &&(
-                            <Button   height="40px" width = "200px"
-                            size = "lg" onClick = {deliverhandler} leftIcon = {<IoMdDoneAll size = '16' />} colorScheme ='blue' size="xs" >DELIVERED</Button>
-                        )}
+                            <h1 className = 'orderid'>Order : {order._id}</h1>
+                            {!order.isPaid && (
+                                <>
+                                {loadingpay && <div className='loading-product'>
+                                                <HashLoader   color={"#1e1e2c"}  loading={loading} size={50} />
+                                            </div> }
+                                {!sdkReady ? <div className='loading-product'>
+                                                <HashLoader   color={"#1e1e2c"}  loading={loading} size={50} />
+                                            </div> :
+                                            <div className = 'paypalbuttons'>
+                                            <PayPalButton className = 'buttonsp' amount = {order.totalPrice} onSuccess = {successpaymenthandler}/>
+                                            </div>}
+                                </>
+                            )}
+                            {userInfo && userInfo.isAdmin && order.isPaid && !order.isDelivered && (
+                                <Button
+                                    height="40px"
+                                    width="200px"
+                                    size="lg"                  // Keep this one or change to your preferred size
+                                    onClick={deliverhandler}
+                                    leftIcon={<IoMdDoneAll size="16" />}
+                                    colorScheme="blue"
+                                >
+                                    DELIVERED
+                                </Button>
+                            )}
+
 
                         </div>
 
                     
-                    </div>
+                </div>
              
         </div>
     )

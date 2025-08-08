@@ -1,5 +1,8 @@
 import React from 'react'
-import {FiFacebook, AiOutlineHeart, AiOutlineInstagram, IoLogoYoutube} from 'react-icons/all';
+import { FiFacebook } from 'react-icons/fi';
+import { AiOutlineHeart, AiOutlineInstagram } from 'react-icons/ai';
+import { IoLogoYoutube } from 'react-icons/io5';
+
 import { Input,Stack } from '@chakra-ui/react'
 import './footercss.css'
 import { Link } from 'react-router-dom';

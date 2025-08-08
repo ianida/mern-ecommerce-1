@@ -1,6 +1,7 @@
 import React from 'react'
 import ReactDom from 'react-dom'
-import {IoCloseOutline} from "react-icons/all"
+import { IoCloseOutline } from 'react-icons/io5';
+
 import { Image } from "@chakra-ui/react"
 import { hidden } from 'colorette'
 const STYLE_MODAL ={
@@ -48,9 +49,13 @@ const img_showcase={
     display: 'flex',
     transition: 'all 0.5s ease'
 }
-img_showcase .img={
-minWidth:'100%'
-}
+// img_showcase .img={
+// minWidth:'100%'
+// }
+const img_img = {
+  minWidth: '100%'
+};
+
 const img_select={
     display: 'flex'
 }
